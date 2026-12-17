@@ -1,0 +1,25 @@
+{
+    "name": "game-contracts",
+    "version": "1.0.0",
+    "description": "Contratos inteligentes de GameItems (ERC-721) con Hardhat",
+    "scripts": {
+        "compilar": "hardhat compile",
+        "test": "hardhat test",
+        "test:gas": "cross-env REPORT_GAS=1 hardhat test",
+        "nodo": "hardhat node",
+        "desplegar:local": "hardhat run scripts/deploy.js --network localhost",
+        "desplegar:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+        "cross-env": "^10.1.0",
+        "dotenv": "^18.0.10",
+        "hardhat": "^2.30.0"
+    },
+    "dependencies": {
+        "@openzeppelin/contracts": "^5.6.1"
+    }
+}

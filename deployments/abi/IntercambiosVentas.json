@@ -1,0 +1,408 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_gameItems",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "ReentrancyGuardReentrantCall",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "idOferta",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "creador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItemOfrecido",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "destinatario",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItemPedido",
+        "type": "uint256"
+      }
+    ],
+    "name": "IntercambioOfrecido",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "idOferta",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "jugadorA",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "jugadorB",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItemA",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItemB",
+        "type": "uint256"
+      }
+    ],
+    "name": "IntercambioRealizado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "idOferta",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "creador",
+        "type": "address"
+      }
+    ],
+    "name": "OfertaCancelada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "idOferta",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "vendedor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItem",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "precio",
+        "type": "uint256"
+      }
+    ],
+    "name": "VentaPublicada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "idOferta",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "vendedor",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "idItem",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "precio",
+        "type": "uint256"
+      }
+    ],
+    "name": "VentaRealizada",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_idOferta",
+        "type": "uint256"
+      }
+    ],
+    "name": "aceptarIntercambio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_idOferta",
+        "type": "uint256"
+      }
+    ],
+    "name": "cancelarOferta",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_idVenta",
+        "type": "uint256"
+      }
+    ],
+    "name": "comprar",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "gameItems",
+    "outputs": [
+      {
+        "internalType": "contract IGameItems",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_miId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_suId",
+        "type": "uint256"
+      }
+    ],
+    "name": "ofrecerIntercambio",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_precio",
+        "type": "uint256"
+      }
+    ],
+    "name": "publicarVenta",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalOfertas",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_idOferta",
+        "type": "uint256"
+      }
+    ],
+    "name": "verOferta",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IntercambiosVentas.TipoOferta",
+            "name": "tipo",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IntercambiosVentas.EstadoOferta",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "creador",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "idItemOfrecido",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "destinatario",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "idItemPedido",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "precio",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IntercambiosVentas.Oferta",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "verOfertasAbiertas",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum IntercambiosVentas.TipoOferta",
+            "name": "tipo",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum IntercambiosVentas.EstadoOferta",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "creador",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "idItemOfrecido",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "destinatario",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "idItemPedido",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "precio",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct IntercambiosVentas.Oferta[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]
